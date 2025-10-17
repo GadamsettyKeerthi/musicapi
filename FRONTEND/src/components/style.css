@@ -1,142 +1,199 @@
-.song-container {
-  max-width: 1200px;
-  margin: 40px auto;
-  padding: 30px;
-  border-radius: 12px;
-  background-color: white;
-  box-shadow: 0px 4px 16px black;
-  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-}
-
-
-
-h2, h3 {
+/* ===== Global ===== */
+body {
+  margin: 0;
+  font-family: 'Poppins', 'Segoe UI', sans-serif;
+  background: linear-gradient(135deg, #eef2ff, #ffffff);
+  display: flex;
+  justify-content: center;
+  padding: 40px;
   color: #333;
-  margin-bottom: 10px;
 }
 
-input, select {
-  padding: 10px;
-  margin: 8px 0 ;
+/* ===== Container ===== */
+.container {
+  background: #fff;
+  max-width: 1100px;
   width: 100%;
-  border: 1px solid #ccc;
-  border-radius: 6px;
-  box-sizing: border-box;
+  border-radius: 16px;
+  box-shadow: 0 8px 25px rgba(0,0,0,0.08);
+  padding: 30px 40px;
+  transition: 0.3s;
 }
 
-.form-grid {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 12px;
+/* ===== Header ===== */
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  margin-bottom: 20px;
 }
 
-.btn-group {
+.header h1 {
+  font-size: 28px;
+  color: #4A4AE3;
+  margin: 0;
+}
+
+.search-bar {
+  display: flex;
+  gap: 8px;
   margin-top: 10px;
 }
 
-button {
-  padding: 10px 16px;
-  margin: 10px 8px 10px 0;
+.search-bar input {
+  padding: 10px 12px;
+  border-radius: 8px;
+  border: 1px solid #ccc;
+  font-size: 14px;
+}
+
+.search-bar .refresh {
+  background: #4A4AE3;
+  color: white;
   border: none;
-  color: white;
-  border-radius: 6px;
+  padding: 10px 16px;
+  border-radius: 8px;
   cursor: pointer;
-  transition: background-color 0.2s ease-in-out;
+  transition: background 0.2s;
 }
 
-.btn-blue {
-  background-color: #007bff;
+.search-bar .refresh:hover {
+  background: #3737c2;
 }
 
-.btn-blue:hover {
-  background-color: #0056b3;
-}
-
-.btn-green {
-  background-color: #28a745;
-}
-
-.btn-green:hover {
-  background-color: #1c7c34;
-}
-
-.btn-red {
-  background-color: #dc3545;
-}
-
-.btn-red:hover {
-  background-color: #a71d2a;
-}
-
-.btn-gray {
-  background-color: #6c757d;
-}
-
-.btn-gray:hover {
-  background-color: #565e64;
-}
-
-/* Table container removed to avoid scroll */
-table {
-  width: 100%;
-  border-collapse: collapse;
-  margin-top: 20px;
-  background-color: white;
-  border-radius: 6px;
-  overflow: hidden;
-  box-shadow: 0px 2px 8px rgba(0, 0, 0, 0.05);
-}
-
-th, td {
-  padding: 12px 14px;
-  text-align: left;
-  border-bottom: 1px solid #e0e0e0;
-  vertical-align: middle;
-}
-
-th {
-  background-color: #f1f1f1;
-  font-weight: 600;
-}
-
-.action-buttons {
-  display: flex;
-  gap: 8px;
-}
-
-pre {
-  background-color: #f0f0f0;
-  padding: 10px;
-  border-radius: 6px;
-  overflow-x: auto;
-}
-
+/* ===== Alerts ===== */
 .message {
-  margin-top: 20px;
-  color: #dc3545;
+  margin: 15px 0;
+  padding: 12px;
+  border-radius: 8px;
   font-weight: 500;
-}
-.message-banner {
-  position: fixed;
-  top: 10px;
-  left: 50%;
-  transform: translateX(-50%);
-  background-color: #4caf50; 
-  color: white;
-  padding: 12px 24px;
-  border-radius: 6px;
-  font-weight: bold;
-  z-index: 1000;
   text-align: center;
+}
+
+.message.success {
+  background: #e9f8ee;
+  color: #1e7a2c;
+  border: 1px solid #b9e2c0;
+}
+
+.message.error {
+  background: #fdeaea;
+  color: #b32020;
+  border: 1px solid #f2c1c1;
+}
+
+/* ===== Main Layout ===== */
+.content {
+  display: flex;
+  gap: 50px;
+  flex-wrap: wrap;
+}
+
+/* ===== Left Form ===== */
+.form-section {
+  flex: 1;
   min-width: 300px;
-  max-width: 80%;
-  box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+  background: #f9faff;
+  padding: 20px;
+  border-radius: 12px;
+  box-shadow: inset 0 0 10px rgba(0,0,0,0.03);
 }
 
-.message-banner.error {
-  background-color: #f44336;
+.form-section h2 {
+  margin-top: 0;
+  color: #333;
 }
 
-.message-banner.success {
-  background-color: #4caf50; 
+form input {
+  width: 100%;
+  margin-bottom: 12px;
+  padding: 10px;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  background: #fff;
+}
+
+.btn-row {
+  display: flex;
+  gap: 10px;
+  margin-top: 10px;
+}
+
+button.add {
+  background: #4A4AE3;
+  color: #fff;
+  border: none;
+  padding: 10px 16px;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+button.add:hover {
+  background: #3737c2;
+}
+
+button.reset {
+  background: #e0e0e0;
+  border: none;
+  padding: 10px 16px;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+/* ===== Right Song List ===== */
+.song-list {
+  flex: 1;
+  min-width: 320px;
+}
+
+.song-card {
+  background: #fff;
+  border-radius: 10px;
+  padding: 15px;
+  margin-bottom: 14px;
+  border: 1px solid #eee;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.song-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 14px rgba(0,0,0,0.08);
+}
+
+.song-card .card-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.song-card strong {
+  color: #333;
+  font-size: 16px;
+}
+
+.song-card .actions button {
+  margin-left: 6px;
+  padding: 6px 10px;
+  border-radius: 6px;
+  border: none;
+  cursor: pointer;
+  font-size: 13px;
+}
+
+.song-card .actions button:hover {
+  opacity: 0.9;
+}
+
+.song-card .actions .danger {
+  background: #e74c3c;
+  color: white;
+}
+
+.mood-tag {
+  font-size: 13px;
+  color: #666;
+  font-style: italic;
+  margin-top: 6px;
 }
